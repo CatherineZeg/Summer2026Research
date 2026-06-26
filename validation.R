@@ -70,7 +70,19 @@ cropped_classLayer <- crop(classLayer, cropped_classLayer_extent)
 plot(cropped_classLayer)
 
 
+writeRaster(cropped_classLayer, "F:/geo1940s/predictions/test_classLayer.tif")
+
 values(cropped_classLayer_no_field) <- ifelse(values(cropped_classLayer_no_field) == 4, NA, values(cropped_classLayer_no_field))
 plot(cropped_classLayer_no_field, add = TRUE)
 
 plot(test, legend = FALSE)
+
+training_img_1 <- rast("F:/GeoRef/training_samples/img_1.tif")
+cropped_classLayer_extent_training <- extent(463355.8, 463483.8, 4768489, 4768617)
+cropped_traing_classLayer <- crop(classLayer, cropped_classLayer_extent_training)
+
+plot(training_img_1, legend = FALSE)
+cropped_traing_classLayer_nf <- cropped_traing_classLayer
+values(cropped_traing_classLayer_nf) <- ifelse(values(cropped_traing_classLayer_nf) == 4, NA, values(cropped_traing_classLayer_nf))
+plot(cropped_traing_classLayer_nf, add = TRUE)
+writeRaster(cropped_traing_classLayer, "F:/geo1940s/predictions/training_classLayer.tif", overwrite=TRUE)
